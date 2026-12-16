@@ -1,0 +1,32 @@
+@page
+@model WarehouseApp.Pages.IndexModel
+@{
+    ViewData["Title"] = "Pocetna";
+}
+
+<h1>Upravljanje magacinom</h1>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div id="seed-status-message" class="alert-success">@Model.StatusMessage</div>
+}
+
+<div class="grid">
+    <div class="card">
+        <h2>Dobavljaci</h2>
+        <p>Ukupno dobavljaca u bazi: <strong id="suppliers-count">@Model.SuppliersCount</strong></p>
+        <a id="go-to-suppliers" asp-page="/Suppliers/Index">Upravljaj dobavljacima (CRUD)</a>
+    </div>
+    <div class="card">
+        <h2>Proizvodi</h2>
+        <p>Ukupno proizvoda u bazi: <strong id="products-count">@Model.ProductsCount</strong></p>
+        <a id="go-to-products" asp-page="/Products/Index">Upravljaj proizvodima (CRUD)</a>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Testni podaci</h2>
+    <form method="post" asp-page-handler="Seed">
+        <button id="btn-seed-data" type="submit" class="secondary">Ucitaj / Resetuj testne podatke</button>
+    </form>
+</div>

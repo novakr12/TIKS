@@ -1,0 +1,143 @@
+@page
+@model WarehouseApp.Pages.Suppliers.IndexModel
+@{
+    ViewData["Title"] = "Dobavljaci";
+}
+
+<h1>Dobavljaci (CRUD)</h1>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div id="supplier-success-message" class="alert-success">@Model.SuccessMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div id="supplier-error-message" class="alert-error">@Model.ErrorMessage</div>
+}
+
+<div class="grid">
+    <div class="card">
+        <h3>1. Kreiraj dobavljaca (CREATE)</h3>
+        <form id="form-create-supplier" method="post" asp-page-handler="Create">
+            <div class="form-group">
+                <label for="create-supplier-name">Naziv</label>
+                <input id="create-supplier-name" name="name" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="create-supplier-email">Email</label>
+                <input id="create-supplier-email" name="email" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="create-supplier-phone">Telefon</label>
+                <input id="create-supplier-phone" name="phone" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="create-supplier-city">Grad</label>
+                <input id="create-supplier-city" name="city" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="create-supplier-maxproducts">Maksimalno proizvoda</label>
+                <input id="create-supplier-maxproducts" name="maxProducts" type="number" value="5" />
+            </div>
+            <button id="btn-create-supplier" type="submit">Kreiraj dobavljaca</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>2. Izmeni dobavljaca (UPDATE)</h3>
+        <form id="form-update-supplier" method="post" asp-page-handler="Update">
+            <div class="form-group">
+                <label for="update-supplier-id">ID dobavljaca</label>
+                <input id="update-supplier-id" name="id" type="number" value="1" />
+            </div>
+            <div class="form-group">
+                <label for="update-supplier-name">Novi naziv</label>
+                <input id="update-supplier-name" name="name" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="update-supplier-email">Novi email</label>
+                <input id="update-supplier-email" name="email" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="update-supplier-phone">Novi telefon</label>
+                <input id="update-supplier-phone" name="phone" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="update-supplier-city">Novi grad</label>
+                <input id="update-supplier-city" name="city" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="update-supplier-maxproducts">Novi maksimum proizvoda</label>
+                <input id="update-supplier-maxproducts" name="maxProducts" type="number" value="5" />
+            </div>
+            <button id="btn-update-supplier" type="submit">Izmeni dobavljaca</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>3. Pretraga i Brisanje (READ / DELETE)</h3>
+        <form id="form-getbyid-supplier" method="post" asp-page-handler="GetById" style="margin-bottom: 16px;">
+            <div class="form-group">
+                <label for="get-supplier-id">Pronadji po ID-ju</label>
+                <input id="get-supplier-id" name="searchId" type="number" value="1" />
+            </div>
+            <button id="btn-get-supplier" type="submit" class="secondary">Pronadji dobavljaca</button>
+        </form>
+
+        @if (Model.SelectedSupplier != null)
+        {
+            <div id="selected-supplier-details" style="padding: 8px; background: #f1f5f9; margin-bottom: 16px;">
+                <strong>ID:</strong> <span id="selected-supplier-id">@Model.SelectedSupplier.Id</span> |
+                <strong>Naziv:</strong> <span id="selected-supplier-name">@Model.SelectedSupplier.Name</span> |
+                <strong>Email:</strong> <span id="selected-supplier-email">@Model.SelectedSupplier.Email</span> |
+                <strong>Grad:</strong> <span id="selected-supplier-city">@Model.SelectedSupplier.City</span>
+            </div>
+        }
+
+        <form id="form-filter-supplier" method="post" asp-page-handler="Filter" style="margin-bottom: 16px;">
+            <div class="form-group">
+                <label for="filter-supplier-city">Filtriraj po gradu</label>
+                <input id="filter-supplier-city" name="filterCity" type="text" value="@Model.FilterCity" />
+            </div>
+            <button id="btn-filter-supplier" type="submit" class="secondary">Filtriraj</button>
+        </form>
+
+        <form id="form-delete-supplier" method="post" asp-page-handler="Delete">
+            <div class="form-group">
+                <label for="delete-supplier-id">Obrisi dobavljaca po ID-ju</label>
+                <input id="delete-supplier-id" name="id" type="number" value="3" />
+            </div>
+            <button id="btn-delete-supplier" type="submit" class="danger">Obrisi dobavljaca</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Lista dobavljaca</h3>
+    <table id="suppliers-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Naziv</th>
+                <th>Email</th>
+                <th>Telefon</th>
+                <th>Grad</th>
+                <th>Maks. proizvoda</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Suppliers)
+            {
+                <tr data-supplier-id="@s.Id">
+                    <td class="supplier-id">@s.Id</td>
+                    <td class="supplier-name">@s.Name</td>
+                    <td class="supplier-email">@s.Email</td>
+                    <td class="supplier-phone">@s.Phone</td>
+                    <td class="supplier-city">@s.City</td>
+                    <td class="supplier-maxproducts">@s.MaxProducts</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,64 @@
+{
+  "Suppliers": [
+    {
+      "Id": 1,
+      "Name": "TechDistribucija DOO",
+      "Email": "office@techdist.rs",
+      "Phone": "011234567",
+      "City": "Beograd",
+      "MaxProducts": 5
+    },
+    {
+      "Id": 2,
+      "Name": "BalkanLogistika",
+      "Email": "info@balkanlogistika.rs",
+      "Phone": "018555333",
+      "City": "Nis",
+      "MaxProducts": 2
+    },
+    {
+      "Id": 3,
+      "Name": "SeverPromet",
+      "Email": "kontakt@severpromet.rs",
+      "Phone": "021444888",
+      "City": "Novi Sad",
+      "MaxProducts": 10
+    }
+  ],
+  "Products": [
+    {
+      "Id": 1,
+      "Name": "Industrijski skener bar-kodova",
+      "Sku": "SCN-100",
+      "Price": 14500,
+      "Quantity": 12,
+      "SupplierId": 1
+    },
+    {
+      "Id": 2,
+      "Name": "Paletni viljuskar rucni",
+      "Sku": "PAL-200",
+      "Price": 42000,
+      "Quantity": 0,
+      "SupplierId": 1
+    },
+    {
+      "Id": 3,
+      "Name": "Zastitni slem",
+      "Sku": "SLM-300",
+      "Price": 1800,
+      "Quantity": 25,
+      "SupplierId": 2
+    },
+    {
+      "Id": 4,
+      "Name": "Magacinska polica metalna",
+      "Sku": "POL-400",
+      "Price": 8900,
+      "Quantity": 0,
+      "SupplierId": 2
+    }
+  ],
+  "NextSupplierId": 4,
+  "NextProductId": 5
+}

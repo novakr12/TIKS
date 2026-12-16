@@ -1,0 +1,144 @@
+@page
+@model WarehouseApp.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Proizvodi";
+}
+
+<h1>Proizvodi (CRUD)</h1>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div id="product-success-message" class="alert-success">@Model.SuccessMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div id="product-error-message" class="alert-error">@Model.ErrorMessage</div>
+}
+
+<div class="grid">
+    <div class="card">
+        <h3>1. Kreiraj proizvod (CREATE)</h3>
+        <form id="form-create-product" method="post" asp-page-handler="Create">
+            <div class="form-group">
+                <label for="create-product-name">Naziv</label>
+                <input id="create-product-name" name="name" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="create-product-sku">SKU kod</label>
+                <input id="create-product-sku" name="sku" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="create-product-price">Cena</label>
+                <input id="create-product-price" name="price" type="number" step="0.01" value="1000" />
+            </div>
+            <div class="form-group">
+                <label for="create-product-quantity">Kolicina na stanju</label>
+                <input id="create-product-quantity" name="quantity" type="number" value="10" />
+            </div>
+            <div class="form-group">
+                <label for="create-product-supplierid">ID dobavljaca</label>
+                <input id="create-product-supplierid" name="supplierId" type="number" value="1" />
+            </div>
+            <button id="btn-create-product" type="submit">Kreiraj proizvod</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>2. Izmeni proizvod (UPDATE)</h3>
+        <form id="form-update-product" method="post" asp-page-handler="Update">
+            <div class="form-group">
+                <label for="update-product-id">ID proizvoda</label>
+                <input id="update-product-id" name="id" type="number" value="1" />
+            </div>
+            <div class="form-group">
+                <label for="update-product-name">Novi naziv</label>
+                <input id="update-product-name" name="name" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="update-product-sku">Novi SKU kod</label>
+                <input id="update-product-sku" name="sku" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="update-product-price">Nova cena</label>
+                <input id="update-product-price" name="price" type="number" step="0.01" value="1500" />
+            </div>
+            <div class="form-group">
+                <label for="update-product-quantity">Nova kolicina</label>
+                <input id="update-product-quantity" name="quantity" type="number" value="5" />
+            </div>
+            <div class="form-group">
+                <label for="update-product-supplierid">Novi ID dobavljaca</label>
+                <input id="update-product-supplierid" name="supplierId" type="number" value="1" />
+            </div>
+            <button id="btn-update-product" type="submit">Izmeni proizvod</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>3. Pretraga i Brisanje (READ / DELETE)</h3>
+        <form id="form-getbyid-product" method="post" asp-page-handler="GetById" style="margin-bottom: 16px;">
+            <div class="form-group">
+                <label for="get-product-id">Pronadji po ID-ju</label>
+                <input id="get-product-id" name="searchId" type="number" value="1" />
+            </div>
+            <button id="btn-get-product" type="submit" class="secondary">Pronadji proizvod</button>
+        </form>
+
+        @if (Model.SelectedProduct != null)
+        {
+            <div id="selected-product-details" style="padding: 8px; background: #f1f5f9; margin-bottom: 16px;">
+                <strong>ID:</strong> <span id="selected-product-id">@Model.SelectedProduct.Id</span> |
+                <strong>Naziv:</strong> <span id="selected-product-name">@Model.SelectedProduct.Name</span> |
+                <strong>SKU:</strong> <span id="selected-product-sku">@Model.SelectedProduct.Sku</span> |
+                <strong>Cena:</strong> <span id="selected-product-price">@Model.SelectedProduct.Price</span> |
+                <strong>Kolicina:</strong> <span id="selected-product-quantity">@Model.SelectedProduct.Quantity</span>
+            </div>
+        }
+
+        <form id="form-filter-product" method="post" asp-page-handler="Filter" style="margin-bottom: 16px;">
+            <div class="form-group">
+                <label for="filter-product-supplierid">Filtriraj po ID-ju dobavljaca</label>
+                <input id="filter-product-supplierid" name="filterSupplierId" type="number" />
+            </div>
+            <button id="btn-filter-product" type="submit" class="secondary">Filtriraj</button>
+        </form>
+
+        <form id="form-delete-product" method="post" asp-page-handler="Delete">
+            <div class="form-group">
+                <label for="delete-product-id">Obrisi proizvod po ID-ju</label>
+                <input id="delete-product-id" name="id" type="number" value="2" />
+            </div>
+            <button id="btn-delete-product" type="submit" class="danger">Obrisi proizvod</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Lista proizvoda</h3>
+    <table id="products-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Naziv</th>
+                <th>SKU</th>
+                <th>Cena</th>
+                <th>Kolicina</th>
+                <th>Dobavljac ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Products)
+            {
+                <tr data-product-id="@p.Id">
+                    <td class="product-id">@p.Id</td>
+                    <td class="product-name">@p.Name</td>
+                    <td class="product-sku">@p.Sku</td>
+                    <td class="product-price">@p.Price</td>
+                    <td class="product-quantity">@p.Quantity</td>
+                    <td class="product-supplierid">@p.SupplierId</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
