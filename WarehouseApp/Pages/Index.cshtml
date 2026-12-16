@@ -22,6 +22,16 @@
         <p>Ukupno proizvoda u bazi: <strong id="products-count">@Model.ProductsCount</strong></p>
         <a id="go-to-products" asp-page="/Products/Index">Upravljaj proizvodima (CRUD)</a>
     </div>
+    <div class="card">
+        <h2>Magacinske zone</h2>
+        <p>Ukupno zona u bazi: <strong id="zones-count">@Model.ZonesCount</strong></p>
+        <a id="go-to-zones" asp-page="/WarehouseZones/Index">Upravljaj zonama (CRUD)</a>
+    </div>
+    <div class="card">
+        <h2>Posiljke</h2>
+        <p>Ukupno posiljki u bazi: <strong id="shipments-count">@Model.ShipmentsCount</strong></p>
+        <a id="go-to-shipments" asp-page="/StockShipments/Index">Upravljaj posiljkama (CRUD)</a>
+    </div>
 </div>
 
 <div class="card">

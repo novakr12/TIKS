@@ -1,0 +1,154 @@
+@page
+@model WarehouseApp.Pages.StockShipments.IndexModel
+@{
+    ViewData["Title"] = "Posiljke";
+}
+
+<h1>Posiljke (CRUD)</h1>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div id="shipment-success-message" class="alert-success">@Model.SuccessMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div id="shipment-error-message" class="alert-error">@Model.ErrorMessage</div>
+}
+
+<div class="grid">
+    <div class="card">
+        <h3>1. Kreiraj posiljku (CREATE)</h3>
+        <form id="form-create-shipment" method="post" asp-page-handler="Create">
+            <div class="form-group">
+                <label for="create-shipment-referencecode">Referentni kod</label>
+                <input id="create-shipment-referencecode" name="referenceCode" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="create-shipment-productid">ID proizvoda</label>
+                <input id="create-shipment-productid" name="productId" type="number" value="1" />
+            </div>
+            <div class="form-group">
+                <label for="create-shipment-zoneid">ID magacinske zone</label>
+                <input id="create-shipment-zoneid" name="warehouseZoneId" type="number" value="1" />
+            </div>
+            <div class="form-group">
+                <label for="create-shipment-type">Tip (IN, OUT)</label>
+                <input id="create-shipment-type" name="type" type="text" value="IN" />
+            </div>
+            <div class="form-group">
+                <label for="create-shipment-quantity">Kolicina</label>
+                <input id="create-shipment-quantity" name="quantity" type="number" value="5" />
+            </div>
+            <div class="form-group">
+                <label for="create-shipment-status">Status (Pending, Completed)</label>
+                <input id="create-shipment-status" name="status" type="text" value="Pending" />
+            </div>
+            <button id="btn-create-shipment" type="submit">Kreiraj posiljku</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>2. Izmeni posiljku (UPDATE)</h3>
+        <form id="form-update-shipment" method="post" asp-page-handler="Update">
+            <div class="form-group">
+                <label for="update-shipment-id">ID posiljke</label>
+                <input id="update-shipment-id" name="id" type="number" value="3" />
+            </div>
+            <div class="form-group">
+                <label for="update-shipment-referencecode">Novi referentni kod</label>
+                <input id="update-shipment-referencecode" name="referenceCode" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="update-shipment-productid">Novi ID proizvoda</label>
+                <input id="update-shipment-productid" name="productId" type="number" value="1" />
+            </div>
+            <div class="form-group">
+                <label for="update-shipment-zoneid">Novi ID magacinske zone</label>
+                <input id="update-shipment-zoneid" name="warehouseZoneId" type="number" value="1" />
+            </div>
+            <div class="form-group">
+                <label for="update-shipment-type">Novi tip (IN, OUT)</label>
+                <input id="update-shipment-type" name="type" type="text" value="IN" />
+            </div>
+            <div class="form-group">
+                <label for="update-shipment-quantity">Nova kolicina</label>
+                <input id="update-shipment-quantity" name="quantity" type="number" value="5" />
+            </div>
+            <div class="form-group">
+                <label for="update-shipment-status">Novi status (Pending, Completed)</label>
+                <input id="update-shipment-status" name="status" type="text" value="Pending" />
+            </div>
+            <button id="btn-update-shipment" type="submit">Izmeni posiljku</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>3. Pretraga i Brisanje (READ / DELETE)</h3>
+        <form id="form-getbyid-shipment" method="post" asp-page-handler="GetById" style="margin-bottom: 16px;">
+            <div class="form-group">
+                <label for="get-shipment-id">Pronadji po ID-ju</label>
+                <input id="get-shipment-id" name="searchId" type="number" value="1" />
+            </div>
+            <button id="btn-get-shipment" type="submit" class="secondary">Pronadji posiljku</button>
+        </form>
+
+        @if (Model.SelectedShipment != null)
+        {
+            <div id="selected-shipment-details" style="padding: 8px; background: #f1f5f9; margin-bottom: 16px;">
+                <strong>ID:</strong> <span id="selected-shipment-id">@Model.SelectedShipment.Id</span> |
+                <strong>Referenca:</strong> <span id="selected-shipment-referencecode">@Model.SelectedShipment.ReferenceCode</span> |
+                <strong>Tip:</strong> <span id="selected-shipment-type">@Model.SelectedShipment.Type</span> |
+                <strong>Kolicina:</strong> <span id="selected-shipment-quantity">@Model.SelectedShipment.Quantity</span> |
+                <strong>Status:</strong> <span id="selected-shipment-status">@Model.SelectedShipment.Status</span>
+            </div>
+        }
+
+        <form id="form-filter-shipment" method="post" asp-page-handler="Filter" style="margin-bottom: 16px;">
+            <div class="form-group">
+                <label for="filter-shipment-type">Filtriraj po tipu (IN, OUT)</label>
+                <input id="filter-shipment-type" name="filterType" type="text" value="@Model.FilterType" />
+            </div>
+            <button id="btn-filter-shipment" type="submit" class="secondary">Filtriraj</button>
+        </form>
+
+        <form id="form-delete-shipment" method="post" asp-page-handler="Delete">
+            <div class="form-group">
+                <label for="delete-shipment-id">Obrisi posiljku po ID-ju</label>
+                <input id="delete-shipment-id" name="id" type="number" value="3" />
+            </div>
+            <button id="btn-delete-shipment" type="submit" class="danger">Obrisi posiljku</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Lista posiljki</h3>
+    <table id="shipments-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Referenca</th>
+                <th>Proizvod ID</th>
+                <th>Zona ID</th>
+                <th>Tip</th>
+                <th>Kolicina</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model.Shipments)
+            {
+                <tr data-shipment-id="@s.Id">
+                    <td class="shipment-id">@s.Id</td>
+                    <td class="shipment-referencecode">@s.ReferenceCode</td>
+                    <td class="shipment-productid">@s.ProductId</td>
+                    <td class="shipment-zoneid">@s.WarehouseZoneId</td>
+                    <td class="shipment-type">@s.Type</td>
+                    <td class="shipment-quantity">@s.Quantity</td>
+                    <td class="shipment-status">@s.Status</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

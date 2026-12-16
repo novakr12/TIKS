@@ -7,6 +7,8 @@ var dataFilePath = Path.Combine(builder.Environment.ContentRootPath, "warehouse-
 builder.Services.AddSingleton(new WarehouseStore(dataFilePath, seedOnInit: true));
 builder.Services.AddScoped<ISupplierService, SupplierService>();
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IWarehouseZoneService, WarehouseZoneService>();
+builder.Services.AddScoped<IStockShipmentService, StockShipmentService>();
 
 builder.Services.AddControllers();
 builder.Services.AddRazorPages();

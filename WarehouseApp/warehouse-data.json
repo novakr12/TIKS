@@ -59,6 +59,63 @@
       "SupplierId": 2
     }
   ],
+  "WarehouseZones": [
+    {
+      "Id": 1,
+      "Code": "Z-A1",
+      "Name": "Zona A - Elektronika",
+      "TemperatureType": "Ambient",
+      "MaxCapacity": 50,
+      "CurrentOccupancy": 12
+    },
+    {
+      "Id": 2,
+      "Code": "Z-B1",
+      "Name": "Zona B - Hladnjaca",
+      "TemperatureType": "Cold",
+      "MaxCapacity": 30,
+      "CurrentOccupancy": 25
+    },
+    {
+      "Id": 3,
+      "Code": "Z-C1",
+      "Name": "Zona C - Rezerva",
+      "TemperatureType": "Frozen",
+      "MaxCapacity": 40,
+      "CurrentOccupancy": 0
+    }
+  ],
+  "StockShipments": [
+    {
+      "Id": 1,
+      "ReferenceCode": "SHP-001",
+      "ProductId": 1,
+      "WarehouseZoneId": 1,
+      "Type": "IN",
+      "Quantity": 12,
+      "Status": "Completed"
+    },
+    {
+      "Id": 2,
+      "ReferenceCode": "SHP-002",
+      "ProductId": 3,
+      "WarehouseZoneId": 2,
+      "Type": "IN",
+      "Quantity": 25,
+      "Status": "Completed"
+    },
+    {
+      "Id": 3,
+      "ReferenceCode": "SHP-003",
+      "ProductId": 1,
+      "WarehouseZoneId": 1,
+      "Type": "IN",
+      "Quantity": 5,
+      "Status": "Pending"
+    }
+  ],
   "NextSupplierId": 4,
-  "NextProductId": 5
+  "NextProductId": 5,
+  "NextWarehouseZoneId": 4,
+  "NextStockShipmentId": 4
 }

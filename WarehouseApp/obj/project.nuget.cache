@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "APe87raNZic=",
+  "dgSpecHash": "GrYLgxSNPp8=",
   "success": true,
-  "projectFilePath": "/mnt/library/FAKS/testiranjeprojekat/WarehouseApp/WarehouseApp.csproj",
+  "projectFilePath": "/mnt/library/FAKS/TIKS/WarehouseApp/WarehouseApp.csproj",
   "expectedPackageFiles": [
     "/home/novak/.nuget/packages/microsoft.netcore.app.ref/8.0.34/microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
     "/home/novak/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.34/microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512",

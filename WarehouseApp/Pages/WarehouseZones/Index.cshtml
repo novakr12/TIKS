@@ -1,0 +1,140 @@
+@page
+@model WarehouseApp.Pages.WarehouseZones.IndexModel
+@{
+    ViewData["Title"] = "Magacinske zone";
+}
+
+<h1>Magacinske zone (CRUD)</h1>
+
+@if (!string.IsNullOrEmpty(Model.SuccessMessage))
+{
+    <div id="zone-success-message" class="alert-success">@Model.SuccessMessage</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div id="zone-error-message" class="alert-error">@Model.ErrorMessage</div>
+}
+
+<div class="grid">
+    <div class="card">
+        <h3>1. Kreiraj zonu (CREATE)</h3>
+        <form id="form-create-zone" method="post" asp-page-handler="Create">
+            <div class="form-group">
+                <label for="create-zone-code">Kod zone</label>
+                <input id="create-zone-code" name="code" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="create-zone-name">Naziv</label>
+                <input id="create-zone-name" name="name" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="create-zone-temperaturetype">Tip temperature (Ambient, Cold, Frozen)</label>
+                <input id="create-zone-temperaturetype" name="temperatureType" type="text" value="Ambient" />
+            </div>
+            <div class="form-group">
+                <label for="create-zone-maxcapacity">Maksimalni kapacitet</label>
+                <input id="create-zone-maxcapacity" name="maxCapacity" type="number" value="50" />
+            </div>
+            <div class="form-group">
+                <label for="create-zone-currentoccupancy">Trenutna popunjenost</label>
+                <input id="create-zone-currentoccupancy" name="currentOccupancy" type="number" value="0" />
+            </div>
+            <button id="btn-create-zone" type="submit">Kreiraj zonu</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>2. Izmeni zonu (UPDATE)</h3>
+        <form id="form-update-zone" method="post" asp-page-handler="Update">
+            <div class="form-group">
+                <label for="update-zone-id">ID zone</label>
+                <input id="update-zone-id" name="id" type="number" value="1" />
+            </div>
+            <div class="form-group">
+                <label for="update-zone-code">Novi kod zone</label>
+                <input id="update-zone-code" name="code" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="update-zone-name">Novi naziv</label>
+                <input id="update-zone-name" name="name" type="text" />
+            </div>
+            <div class="form-group">
+                <label for="update-zone-temperaturetype">Novi tip temperature (Ambient, Cold, Frozen)</label>
+                <input id="update-zone-temperaturetype" name="temperatureType" type="text" value="Ambient" />
+            </div>
+            <div class="form-group">
+                <label for="update-zone-maxcapacity">Novi maksimalni kapacitet</label>
+                <input id="update-zone-maxcapacity" name="maxCapacity" type="number" value="50" />
+            </div>
+            <button id="btn-update-zone" type="submit">Izmeni zonu</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>3. Pretraga i Brisanje (READ / DELETE)</h3>
+        <form id="form-getbyid-zone" method="post" asp-page-handler="GetById" style="margin-bottom: 16px;">
+            <div class="form-group">
+                <label for="get-zone-id">Pronadji po ID-ju</label>
+                <input id="get-zone-id" name="searchId" type="number" value="1" />
+            </div>
+            <button id="btn-get-zone" type="submit" class="secondary">Pronadji zonu</button>
+        </form>
+
+        @if (Model.SelectedZone != null)
+        {
+            <div id="selected-zone-details" style="padding: 8px; background: #f1f5f9; margin-bottom: 16px;">
+                <strong>ID:</strong> <span id="selected-zone-id">@Model.SelectedZone.Id</span> |
+                <strong>Kod:</strong> <span id="selected-zone-code">@Model.SelectedZone.Code</span> |
+                <strong>Naziv:</strong> <span id="selected-zone-name">@Model.SelectedZone.Name</span> |
+                <strong>Temp:</strong> <span id="selected-zone-temperaturetype">@Model.SelectedZone.TemperatureType</span> |
+                <strong>Kapacitet:</strong> <span id="selected-zone-capacity">@Model.SelectedZone.CurrentOccupancy/@Model.SelectedZone.MaxCapacity</span>
+            </div>
+        }
+
+        <form id="form-filter-zone" method="post" asp-page-handler="Filter" style="margin-bottom: 16px;">
+            <div class="form-group">
+                <label for="filter-zone-temperaturetype">Filtriraj po tipu temperature</label>
+                <input id="filter-zone-temperaturetype" name="filterTemperatureType" type="text" value="@Model.FilterTemperatureType" />
+            </div>
+            <button id="btn-filter-zone" type="submit" class="secondary">Filtriraj</button>
+        </form>
+
+        <form id="form-delete-zone" method="post" asp-page-handler="Delete">
+            <div class="form-group">
+                <label for="delete-zone-id">Obrisi zonu po ID-ju</label>
+                <input id="delete-zone-id" name="id" type="number" value="3" />
+            </div>
+            <button id="btn-delete-zone" type="submit" class="danger">Obrisi zonu</button>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Lista magacinskih zona</h3>
+    <table id="zones-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Kod</th>
+                <th>Naziv</th>
+                <th>Tip temperature</th>
+                <th>Maks. kapacitet</th>
+                <th>Popunjenost</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var z in Model.Zones)
+            {
+                <tr data-zone-id="@z.Id">
+                    <td class="zone-id">@z.Id</td>
+                    <td class="zone-code">@z.Code</td>
+                    <td class="zone-name">@z.Name</td>
+                    <td class="zone-temperaturetype">@z.TemperatureType</td>
+                    <td class="zone-maxcapacity">@z.MaxCapacity</td>
+                    <td class="zone-currentoccupancy">@z.CurrentOccupancy</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -22,7 +22,9 @@ public class SeedController : ControllerBase
         {
             message = "Test podaci su uspesno ucitani.",
             suppliersCount = _store.Suppliers.Count,
-            productsCount = _store.Products.Count
+            productsCount = _store.Products.Count,
+            warehouseZonesCount = _store.WarehouseZones.Count,
+            stockShipmentsCount = _store.StockShipments.Count
         });
     }
 }

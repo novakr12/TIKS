@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/mnt/library/FAKS/testiranjeprojekat/WarehouseApp/WarehouseApp.csproj",
+      "projectUniqueName": "/mnt/library/FAKS/TIKS/WarehouseApp/WarehouseApp.csproj",
       "projectName": "WarehouseApp",
-      "projectPath": "/mnt/library/FAKS/testiranjeprojekat/WarehouseApp/WarehouseApp.csproj",
+      "projectPath": "/mnt/library/FAKS/TIKS/WarehouseApp/WarehouseApp.csproj",
       "packagesPath": "/home/novak/.nuget/packages/",
-      "outputPath": "/mnt/library/FAKS/testiranjeprojekat/WarehouseApp/obj/",
+      "outputPath": "/mnt/library/FAKS/TIKS/WarehouseApp/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/novak/.nuget/NuGet/NuGet.Config"

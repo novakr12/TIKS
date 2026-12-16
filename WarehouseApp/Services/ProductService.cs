@@ -150,6 +150,11 @@ public class ProductService : IProductService
             throw new InvalidOperationException("Nije moguce obrisati proizvod dok je kolicina na stanju veca od 0.");
         }
 
+        if (_store.StockShipments.Any(s => s.ProductId == id))
+        {
+            throw new InvalidOperationException("Nije moguce obrisati proizvod koji ima evidentirane posiljke.");
+        }
+
         _store.Products.Remove(existing);
         _store.SaveChanges();
         return true;

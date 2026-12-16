@@ -15,20 +15,28 @@ public class IndexModel : PageModel
 
     public int SuppliersCount { get; set; }
     public int ProductsCount { get; set; }
+    public int ZonesCount { get; set; }
+    public int ShipmentsCount { get; set; }
     public string? StatusMessage { get; set; }
 
     public void OnGet()
     {
-        SuppliersCount = _store.Suppliers.Count;
-        ProductsCount = _store.Products.Count;
+        LoadCounts();
     }
 
     public IActionResult OnPostSeed()
     {
         _store.SeedTestData();
         StatusMessage = "Test podaci su uspesno resetovani.";
+        LoadCounts();
+        return Page();
+    }
+
+    private void LoadCounts()
+    {
         SuppliersCount = _store.Suppliers.Count;
         ProductsCount = _store.Products.Count;
-        return Page();
+        ZonesCount = _store.WarehouseZones.Count;
+        ShipmentsCount = _store.StockShipments.Count;
     }
 }
